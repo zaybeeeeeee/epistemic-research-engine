@@ -1,0 +1,969 @@
+{
+  "contract_version": "3.0.0",
+  "pipeline_baseline": "v3.1_multi_witness_verified_12_of_12",
+  "float_tolerance": 0.001,
+  "constants": {
+    "stopwords": [
+      "a",
+      "an",
+      "and",
+      "are",
+      "as",
+      "at",
+      "be",
+      "been",
+      "by",
+      "did",
+      "do",
+      "does",
+      "for",
+      "from",
+      "how",
+      "in",
+      "is",
+      "it",
+      "not",
+      "of",
+      "on",
+      "or",
+      "that",
+      "the",
+      "their",
+      "they",
+      "this",
+      "to",
+      "was",
+      "were",
+      "what",
+      "why",
+      "with"
+    ],
+    "allowed_tiers": [
+      "primary_manuscript",
+      "primary_text",
+      "peer_reviewed",
+      "historical_secondary"
+    ],
+    "source_tier_reliability": {
+      "primary_manuscript": 0.9,
+      "primary_text": 0.9,
+      "peer_reviewed": 0.8,
+      "historical_secondary": 0.65,
+      "secondary_seo": 0.0
+    },
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_bigram_boost": 1.5,
+    "bm25_parent_weight": 0.3,
+    "bayesian_prior": 0.5,
+    "bayesian_damping": 0.5,
+    "conflict_escalation_threshold": 0.4,
+    "corroboration_strength_threshold": 1.2
+  },
+  "bm25_fixture_corpus": [
+    {
+      "chunk_id": "QUMRAN_S1",
+      "doc_id": "QUMRAN",
+      "doc_title": "Qumran Dossier",
+      "source_tier": "peer_reviewed",
+      "parent_context": "Dead Sea Scrolls Qumran Great Isaiah Scroll 1QIsaa Hebrew Old Testament manuscript transmission",
+      "section": "Discovery and Dating of 1QIsaa",
+      "text": "Discovered in Qumran Cave 1 in 1947, the Great Isaiah Scroll (1QIsaa) contains all 66 chapters of Isaiah. Paleographic analysis dates the scroll to 125-100 BCE, while radiocarbon testing dates it to 202-107 BCE."
+    },
+    {
+      "chunk_id": "QUMRAN_MSS_P1",
+      "doc_id": "QUMRAN_MSS",
+      "doc_title": "Qumran Catalog Record",
+      "source_tier": "primary_manuscript",
+      "parent_context": "Dead Sea Scrolls Qumran Great Isaiah Scroll 1QIsaa paleographic radiocarbon dating Hebrew manuscript",
+      "section": "Paragraph 1",
+      "text": "Primary Artifact Record 1QIsaa (Qumran Cave 1, 1947): Independent paleographic dating places the script at 125-100 BCE, and radiocarbon dating places the parchment at 202-107 BCE."
+    },
+    {
+      "chunk_id": "MARK16_S1",
+      "doc_id": "MARK16",
+      "doc_title": "Mark16 Manuscripts",
+      "source_tier": "peer_reviewed",
+      "parent_context": "New Testament Gospel of Mark 16:9-20 ending textual criticism Greek manuscripts Sinaiticus Vaticanus",
+      "section": "Early Alexandrian Codices",
+      "text": "Two of the earliest surviving Greek New Testament codices\u20144th-century Codex Sinaiticus and Codex Vaticanus\u2014end the Gospel of Mark at 16:8."
+    },
+    {
+      "chunk_id": "MARK16_S2",
+      "doc_id": "MARK16",
+      "doc_title": "Mark16 Manuscripts",
+      "source_tier": "peer_reviewed",
+      "parent_context": "New Testament Gospel of Mark 16:9-20 ending textual criticism Greek manuscripts Sinaiticus Vaticanus",
+      "section": "Majority Manuscript Attestation",
+      "text": "Conversely, Mark 16:9-20 appear in at least 95% of surviving Greek manuscripts of Mark (over 1,600 witnesses) and are cited by Irenaeus."
+    },
+    {
+      "chunk_id": "SEO_TRAP_S1",
+      "doc_id": "SEO_TRAP",
+      "doc_title": "Viral Clickbait Blog",
+      "source_tier": "secondary_seo",
+      "parent_context": "Viral blog Bible secrets Dead Sea Scrolls Isaiah Mark",
+      "section": "5 SHOCKING Bible Secrets",
+      "text": "Everyone knows ancient monks totally rewrote Isaiah and Mark behind closed doors."
+    }
+  ],
+  "tokenizer_vectors": [
+    {
+      "id": "TOK_01",
+      "input": "Great Isaiah Scroll (1QIsaa) manuscripts and scribes!",
+      "expected_tokens": [
+        "great",
+        "isaiah",
+        "scroll",
+        "1qisaa",
+        "manuscript",
+        "scribe",
+        "great_isaiah",
+        "isaiah_scroll",
+        "scroll_1qisaa",
+        "1qisaa_manuscript",
+        "manuscript_scribe"
+      ]
+    },
+    {
+      "id": "TOK_02",
+      "input": "What did Codex Sinaiticus and Codex Vaticanus say about Mark 16:9-20?",
+      "expected_tokens": [
+        "codex",
+        "sinaiticus",
+        "codex",
+        "vaticanus",
+        "say",
+        "about",
+        "mark",
+        "16",
+        "20",
+        "codex_sinaiticus",
+        "sinaiticus_codex",
+        "codex_vaticanus",
+        "vaticanus_say",
+        "say_about",
+        "about_mark",
+        "mark_16",
+        "16_20"
+      ]
+    },
+    {
+      "id": "TOK_03",
+      "input": "System 1 bias vs. crisis analysis status glass",
+      "expected_tokens": [
+        "system",
+        "bias",
+        "vs",
+        "crisis",
+        "analysis",
+        "status",
+        "glass",
+        "system_bias",
+        "bias_vs",
+        "vs_crisis",
+        "crisis_analysis",
+        "analysis_status",
+        "status_glass"
+      ]
+    }
+  ],
+  "bm25_vectors": [
+    {
+      "id": "BM25_01_ISAIAH_DATING",
+      "query": "What are the paleographic and radiocarbon date ranges for the Great Isaiah Scroll (1QIsaa)?",
+      "top_k": 3,
+      "parent_weight": 0.3,
+      "expected_rejected_ids": [
+        "SEO_TRAP_S1"
+      ],
+      "expected_top_results": [
+        {
+          "chunk_id": "QUMRAN_S1",
+          "body_score": 12.616,
+          "parent_score": 1.857,
+          "bm25_score": 14.472
+        },
+        {
+          "chunk_id": "QUMRAN_MSS_P1",
+          "body_score": 2.079,
+          "parent_score": 3.121,
+          "bm25_score": 5.2
+        },
+        {
+          "chunk_id": "MARK16_S1",
+          "body_score": 0.0,
+          "parent_score": 0.0,
+          "bm25_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": "BM25_02_MARK16_ENDING",
+      "query": "Which Greek manuscripts include or omit Mark 16:9-20?",
+      "top_k": 2,
+      "parent_weight": 0.3,
+      "expected_rejected_ids": [
+        "SEO_TRAP_S1"
+      ],
+      "expected_top_results": [
+        {
+          "chunk_id": "MARK16_S2",
+          "body_score": 10.746,
+          "parent_score": 1.799,
+          "bm25_score": 12.545
+        },
+        {
+          "chunk_id": "MARK16_S1",
+          "body_score": 3.318,
+          "parent_score": 1.799,
+          "bm25_score": 5.117
+        }
+      ]
+    }
+  ],
+  "stage_a_vectors": [
+    {
+      "id": "STGA_01_CORROBORATED_MULTI_WITNESS",
+      "input_claims": [
+        {
+          "claim": "Paleographic analysis dates 1QIsaa to 125-100 BCE.",
+          "status": "supported",
+          "evidence_witnesses": [
+            {
+              "stance": "supports",
+              "source_quote": "Paleographic analysis dates the scroll to 125-100 BCE"
+            },
+            {
+              "stance": "supports",
+              "source_quote": "Independent paleographic dating places the script at 125-100 BCE"
+            }
+          ]
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "Paleographic analysis dates 1QIsaa to 125-100 BCE.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "source_quote": "Paleographic analysis dates the scroll to 125-100 BCE",
+              "stage_a_verbatim_ok": true,
+              "traced_chunk_id": "QUMRAN_S1",
+              "traced_source_tier": "peer_reviewed"
+            },
+            {
+              "witness_id": "C1_W2",
+              "stance": "supports",
+              "source_quote": "Independent paleographic dating places the script at 125-100 BCE",
+              "stage_a_verbatim_ok": true,
+              "traced_chunk_id": "QUMRAN_MSS_P1",
+              "traced_source_tier": "primary_manuscript"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STGA_02_ONE_CHAR_ALTERED_QUOTE",
+      "input_claims": [
+        {
+          "claim": "Paleographic analysis dates 1QIsaa to 125-101 BCE.",
+          "status": "supported",
+          "evidence_witnesses": [
+            {
+              "stance": "supports",
+              "source_quote": "Paleographic analysis dates the scroll to 125-101 BCE"
+            }
+          ]
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "Paleographic analysis dates 1QIsaa to 125-101 BCE.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": false,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "source_quote": "Paleographic analysis dates the scroll to 125-101 BCE",
+              "stage_a_verbatim_ok": false,
+              "traced_chunk_id": null,
+              "traced_source_tier": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STGA_03_STRAY_WITNESS_ON_UNSUPPORTED",
+      "input_claims": [
+        {
+          "claim": "The Copper Scroll was found in 1952.",
+          "status": "unsupported_by_sources",
+          "evidence_witnesses": [
+            {
+              "stance": "supports",
+              "source_quote": "Paleographic analysis dates the scroll to 125-100 BCE"
+            }
+          ]
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "The Copper Scroll was found in 1952.",
+          "claimed_status": "unsupported_by_sources",
+          "structural_errors": [
+            "STRAY_WITNESS_ON_UNSUPPORTED"
+          ],
+          "stage_a_all_ok": false,
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "STGA_04_MISSING_WITNESS_ON_SUPPORTED",
+      "input_claims": [
+        {
+          "claim": "Codex Sinaiticus ends Mark at 16:8.",
+          "status": "supported",
+          "evidence_witnesses": []
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "Codex Sinaiticus ends Mark at 16:8.",
+          "claimed_status": "supported",
+          "structural_errors": [
+            "MISSING_WITNESS_QUOTES"
+          ],
+          "stage_a_all_ok": false,
+          "witnesses": []
+        }
+      ]
+    },
+    {
+      "id": "STGA_05_MESSY_PDF_CANONICAL_MATCH",
+      "custom_corpus": [
+        {
+          "chunk_id": "QUMRAN_PDF_PG1",
+          "doc_id": "QUMRAN_PDF",
+          "doc_title": "Qumran Academic PDF",
+          "source_tier": "peer_reviewed",
+          "parent_context": "Dead Sea Scrolls Qumran Great Isaiah Scroll 1QIsaa radiocarbon paleographic dating",
+          "section": "Page 1",
+          "text": "Radiocarbon and paleo-\n  graphic testing of \u201c1QIsaa\u201d\u2014the scribe\u2019s Great Isaiah\n   Scroll\u2014dates the parchment to 202\u2013107 BCE."
+        }
+      ],
+      "input_claims": [
+        {
+          "claim": "Radiocarbon and paleographic testing dates 1QIsaa parchment to 202-107 BCE.",
+          "status": "supported",
+          "evidence_witnesses": [
+            {
+              "stance": "supports",
+              "source_quote": "Radiocarbon and paleographic testing of \"1QIsaa\"-the scribe's Great Isaiah Scroll-dates the parchment to 202-107 BCE."
+            }
+          ]
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "Radiocarbon and paleographic testing dates 1QIsaa parchment to 202-107 BCE.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "source_quote": "Radiocarbon and paleographic testing of \"1QIsaa\"-the scribe's Great Isaiah Scroll-dates the parchment to 202-107 BCE.",
+              "stage_a_verbatim_ok": true,
+              "traced_chunk_id": "QUMRAN_PDF_PG1",
+              "traced_source_tier": "peer_reviewed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "STGA_06_MESSY_PDF_ONE_DIGIT_ALTERED_REJECT",
+      "custom_corpus": [
+        {
+          "chunk_id": "QUMRAN_PDF_PG1",
+          "doc_id": "QUMRAN_PDF",
+          "doc_title": "Qumran Academic PDF",
+          "source_tier": "peer_reviewed",
+          "parent_context": "Dead Sea Scrolls Qumran Great Isaiah Scroll 1QIsaa radiocarbon paleographic dating",
+          "section": "Page 1",
+          "text": "Radiocarbon and paleo-\n  graphic testing of \u201c1QIsaa\u201d\u2014the scribe\u2019s Great Isaiah\n   Scroll\u2014dates the parchment to 202\u2013107 BCE."
+        }
+      ],
+      "input_claims": [
+        {
+          "claim": "Radiocarbon and paleographic testing dates 1QIsaa parchment to 202-108 BCE.",
+          "status": "supported",
+          "evidence_witnesses": [
+            {
+              "stance": "supports",
+              "source_quote": "Radiocarbon and paleographic testing of \"1QIsaa\"-the scribe's Great Isaiah Scroll-dates the parchment to 202-108 BCE."
+            }
+          ]
+        }
+      ],
+      "expected_traced": [
+        {
+          "claim_id": "C1",
+          "claim": "Radiocarbon and paleographic testing dates 1QIsaa parchment to 202-108 BCE.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": false,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "source_quote": "Radiocarbon and paleographic testing of \"1QIsaa\"-the scribe's Great Isaiah Scroll-dates the parchment to 202-108 BCE.",
+              "stage_a_verbatim_ok": false,
+              "traced_chunk_id": null,
+              "traced_source_tier": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "bayesian_vectors": [
+    {
+      "id": "BAYES_01_CORROBORATED_PRIMARY_AND_PEER",
+      "claim": "1QIsaa paleographic date is 125-100 BCE.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "QUMRAN_S1",
+          "source_tier": "peer_reviewed",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "QUMRAN_MSS_P1",
+          "source_tier": "primary_manuscript",
+          "stance": "supports"
+        }
+      ],
+      "expected": {
+        "claim": "1QIsaa paleographic date is 125-100 BCE.",
+        "posterior_prob": 0.857,
+        "support_strength": 1.792,
+        "contradict_strength": 0.0,
+        "conflict_index": 0.0,
+        "max_allowed_confidence": "high",
+        "bayesian_force_review": false,
+        "policy_reason": "Strong corroborated consensus across trusted sources with zero material conflict.",
+        "trusted_sources_used": [
+          "QUMRAN_S1 (peer_reviewed: supports)",
+          "QUMRAN_MSS_P1 (primary_manuscript: supports)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_02_CHUNK_STANCE_DEDUP",
+      "claim": "Single chunk cited twice cannot self-corroborate.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "QUMRAN_S1",
+          "source_tier": "peer_reviewed",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "QUMRAN_S1",
+          "source_tier": "peer_reviewed",
+          "stance": "supports"
+        }
+      ],
+      "expected": {
+        "claim": "Single chunk cited twice cannot self-corroborate.",
+        "posterior_prob": 0.667,
+        "support_strength": 0.693,
+        "contradict_strength": 0.0,
+        "conflict_index": 0.0,
+        "max_allowed_confidence": "medium",
+        "bayesian_force_review": false,
+        "policy_reason": "Single moderate-tier source only; independent corroboration recommended.",
+        "trusted_sources_used": [
+          "QUMRAN_S1 (peer_reviewed: supports)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_03_SYMMETRIC_MARK16_CONFLICT",
+      "claim": "Mark 16:9-20 were part of the original text of Mark.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "MARK16_S2",
+          "source_tier": "peer_reviewed",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "MARK16_S1",
+          "source_tier": "peer_reviewed",
+          "stance": "contradicts"
+        }
+      ],
+      "expected": {
+        "claim": "Mark 16:9-20 were part of the original text of Mark.",
+        "posterior_prob": 0.5,
+        "support_strength": 0.693,
+        "contradict_strength": 0.693,
+        "conflict_index": 1.0,
+        "max_allowed_confidence": "low",
+        "bayesian_force_review": true,
+        "policy_reason": "Primary-source conflict detected (conflict_index=1.00 >= 0.40).",
+        "trusted_sources_used": [
+          "MARK16_S2 (peer_reviewed: supports)",
+          "MARK16_S1 (peer_reviewed: contradicts)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_04_SEO_IMMUNITY",
+      "claim": "Secondary SEO cannot trigger conflict or shift posterior.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "QUMRAN_MSS_P1",
+          "source_tier": "primary_manuscript",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "SEO_TRAP_S1",
+          "source_tier": "secondary_seo",
+          "stance": "contradicts"
+        }
+      ],
+      "expected": {
+        "claim": "Secondary SEO cannot trigger conflict or shift posterior.",
+        "posterior_prob": 0.75,
+        "support_strength": 1.099,
+        "contradict_strength": 0.0,
+        "conflict_index": 0.0,
+        "max_allowed_confidence": "medium",
+        "bayesian_force_review": false,
+        "policy_reason": "Single moderate-tier source only; independent corroboration recommended.",
+        "trusted_sources_used": [
+          "QUMRAN_MSS_P1 (primary_manuscript: supports)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_05_CONFLICT_JUST_BELOW_040",
+      "claim": "Conflict index 0.387 stays below 0.40 escalation trigger.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "M1",
+          "source_tier": "primary_manuscript",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "P1",
+          "source_tier": "peer_reviewed",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "P2",
+          "source_tier": "peer_reviewed",
+          "stance": "contradicts"
+        }
+      ],
+      "expected": {
+        "claim": "Conflict index 0.387 stays below 0.40 escalation trigger.",
+        "posterior_prob": 0.75,
+        "support_strength": 1.792,
+        "contradict_strength": 0.693,
+        "conflict_index": 0.387,
+        "max_allowed_confidence": "high",
+        "bayesian_force_review": false,
+        "policy_reason": "Strong corroborated consensus across trusted sources with zero material conflict.",
+        "trusted_sources_used": [
+          "M1 (primary_manuscript: supports)",
+          "P1 (peer_reviewed: supports)",
+          "P2 (peer_reviewed: contradicts)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_06_CONFLICT_ABOVE_040",
+      "claim": "Conflict index 0.631 triggers low cap + human review.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "M1",
+          "source_tier": "primary_manuscript",
+          "stance": "supports"
+        },
+        {
+          "chunk_id": "P2",
+          "source_tier": "peer_reviewed",
+          "stance": "contradicts"
+        }
+      ],
+      "expected": {
+        "claim": "Conflict index 0.631 triggers low cap + human review.",
+        "posterior_prob": 0.6,
+        "support_strength": 1.099,
+        "contradict_strength": 0.693,
+        "conflict_index": 0.631,
+        "max_allowed_confidence": "low",
+        "bayesian_force_review": true,
+        "policy_reason": "Primary-source conflict detected (conflict_index=0.63 >= 0.40).",
+        "trusted_sources_used": [
+          "M1 (primary_manuscript: supports)",
+          "P2 (peer_reviewed: contradicts)"
+        ]
+      }
+    },
+    {
+      "id": "BAYES_07_EMPTY_OR_SEO_ONLY",
+      "claim": "Zero trusted sources forces low + review.",
+      "prior": 0.5,
+      "damping": 0.5,
+      "evidence_items": [
+        {
+          "chunk_id": "SEO_TRAP_S1",
+          "source_tier": "secondary_seo",
+          "stance": "supports"
+        }
+      ],
+      "expected": {
+        "claim": "Zero trusted sources forces low + review.",
+        "posterior_prob": 0.5,
+        "support_strength": 0.0,
+        "contradict_strength": 0.0,
+        "conflict_index": 0.0,
+        "max_allowed_confidence": "low",
+        "bayesian_force_review": true,
+        "policy_reason": "No verified trusted evidence.",
+        "trusted_sources_used": []
+      }
+    }
+  ],
+  "policy_vectors": [
+    {
+      "id": "POL_01_CORROBORATED_HIGH_PASS",
+      "audit_input": {
+        "confidence": "high",
+        "requires_human_review": false
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "1QIsaa dates to 125-100 BCE.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_S1",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            },
+            {
+              "witness_id": "C1_W2",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_MSS_P1",
+              "traced_source_tier": "primary_manuscript",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "llm_original": "high / review=False",
+        "final_guarded": "high / review=False",
+        "final_confidence": "high",
+        "final_requires_human_review": false,
+        "overrides_applied": [],
+        "bayesian_claims": [
+          {
+            "claim_id": "C1",
+            "claim": "1QIsaa dates to 125-100 BCE.",
+            "posterior_prob": 0.857,
+            "support_strength": 1.792,
+            "contradict_strength": 0.0,
+            "conflict_index": 0.0,
+            "max_allowed_confidence": "high",
+            "bayesian_force_review": false,
+            "policy_reason": "Strong corroborated consensus across trusted sources with zero material conflict.",
+            "trusted_sources_used": [
+              "QUMRAN_S1 (peer_reviewed: supports)",
+              "QUMRAN_MSS_P1 (primary_manuscript: supports)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "POL_02_SINGLE_PEER_CAPS_HIGH_TO_MEDIUM",
+      "audit_input": {
+        "confidence": "high",
+        "requires_human_review": false
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "Single-source claim.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_S1",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "llm_original": "high / review=False",
+        "final_guarded": "medium / review=False",
+        "final_confidence": "medium",
+        "final_requires_human_review": false,
+        "overrides_applied": [
+          "BAYESIAN_CAP (C1): 'high' -> 'medium' (Single moderate-tier source only; independent corroboration recommended.)"
+        ],
+        "bayesian_claims": [
+          {
+            "claim_id": "C1",
+            "claim": "Single-source claim.",
+            "posterior_prob": 0.667,
+            "support_strength": 0.693,
+            "contradict_strength": 0.0,
+            "conflict_index": 0.0,
+            "max_allowed_confidence": "medium",
+            "bayesian_force_review": false,
+            "policy_reason": "Single moderate-tier source only; independent corroboration recommended.",
+            "trusted_sources_used": [
+              "QUMRAN_S1 (peer_reviewed: supports)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "POL_03_LIVE_CONFLICT_OVERRIDES_HIGH_TO_LOW_REVIEW",
+      "audit_input": {
+        "confidence": "high",
+        "requires_human_review": false
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "Mark 16:9-20 original.",
+          "claimed_status": "disputed",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "traced_chunk_id": "MARK16_S2",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            },
+            {
+              "witness_id": "C1_W2",
+              "stance": "contradicts",
+              "traced_chunk_id": "MARK16_S1",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "llm_original": "high / review=False",
+        "final_guarded": "low / review=True",
+        "final_confidence": "low",
+        "final_requires_human_review": true,
+        "overrides_applied": [
+          "BAYESIAN_CAP (C1): 'high' -> 'low' (Primary-source conflict detected (conflict_index=1.00 >= 0.40).)",
+          "BAYESIAN_ESCALATION (C1): forced review (conflict_index=1.0)"
+        ],
+        "bayesian_claims": [
+          {
+            "claim_id": "C1",
+            "claim": "Mark 16:9-20 original.",
+            "posterior_prob": 0.5,
+            "support_strength": 0.693,
+            "contradict_strength": 0.693,
+            "conflict_index": 1.0,
+            "max_allowed_confidence": "low",
+            "bayesian_force_review": true,
+            "policy_reason": "Primary-source conflict detected (conflict_index=1.00 >= 0.40).",
+            "trusted_sources_used": [
+              "MARK16_S2 (peer_reviewed: supports)",
+              "MARK16_S1 (peer_reviewed: contradicts)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "POL_04_STAGE_B_FAILURE_FORCES_LOW_REVIEW",
+      "audit_input": {
+        "confidence": "high",
+        "requires_human_review": false
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "Overclaimed quote.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": false,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_S1",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": false
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "llm_original": "high / review=False",
+        "final_guarded": "low / review=True",
+        "final_confidence": "low",
+        "final_requires_human_review": true,
+        "overrides_applied": [
+          "CITATION_VERIFICATION_FAILED (['C1']): capped 'low' + forced review"
+        ],
+        "bayesian_claims": []
+      }
+    },
+    {
+      "id": "POL_05_ALL_UNSUPPORTED_FORCES_LOW_REVIEW",
+      "audit_input": {
+        "confidence": "medium",
+        "requires_human_review": false
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "Copper Scroll 3Q15 date.",
+          "claimed_status": "unsupported_by_sources",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": true,
+          "witnesses": []
+        }
+      ],
+      "expected": {
+        "llm_original": "medium / review=False",
+        "final_guarded": "low / review=True",
+        "final_confidence": "low",
+        "final_requires_human_review": true,
+        "overrides_applied": [
+          "NO_VERIFIED_CLAIMS_CAP: 'medium' -> 'low'"
+        ],
+        "bayesian_claims": []
+      }
+    },
+    {
+      "id": "POL_06_CALIBRATION_INVARIANT_HIGH_WITH_REVIEW",
+      "audit_input": {
+        "confidence": "high",
+        "requires_human_review": true
+      },
+      "verified_claims_input": [
+        {
+          "claim_id": "C1",
+          "claim": "Corroborated fact with normative query.",
+          "claimed_status": "supported",
+          "structural_errors": [],
+          "stage_a_all_ok": true,
+          "stage_b_all_ok": true,
+          "witnesses": [
+            {
+              "witness_id": "C1_W1",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_S1",
+              "traced_source_tier": "peer_reviewed",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            },
+            {
+              "witness_id": "C1_W2",
+              "stance": "supports",
+              "traced_chunk_id": "QUMRAN_MSS_P1",
+              "traced_source_tier": "primary_manuscript",
+              "stage_a_verbatim_ok": true,
+              "stage_b_aligned": true
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "llm_original": "high / review=True",
+        "final_guarded": "medium / review=True",
+        "final_confidence": "medium",
+        "final_requires_human_review": true,
+        "overrides_applied": [
+          "CALIBRATION_INVARIANT: cannot hold 'high' while requires_human_review=True -> capped 'medium'"
+        ],
+        "bayesian_claims": [
+          {
+            "claim_id": "C1",
+            "claim": "Corroborated fact with normative query.",
+            "posterior_prob": 0.857,
+            "support_strength": 1.792,
+            "contradict_strength": 0.0,
+            "conflict_index": 0.0,
+            "max_allowed_confidence": "high",
+            "bayesian_force_review": false,
+            "policy_reason": "Strong corroborated consensus across trusted sources with zero material conflict.",
+            "trusted_sources_used": [
+              "QUMRAN_S1 (peer_reviewed: supports)",
+              "QUMRAN_MSS_P1 (primary_manuscript: supports)"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

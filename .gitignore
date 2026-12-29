@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Rust build artifacts
+target/
+**/target/
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Compiled native extensions & wheels
+*.so
+*.pyd
+*.dylib
+*.dll
+dist/
+build/
+*.egg-info/
+wheels/
+
+# Live pipeline checkpoints & OS metadata
+*checkpoint*.json
+.DS_Store

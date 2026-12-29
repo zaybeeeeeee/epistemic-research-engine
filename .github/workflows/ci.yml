@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Verify Rust Core & Python Suite (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: epistemic_core
+
+      - name: Install Python build & test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "maturin>=1.0,<2.0" "pytest>=8.0" "pydantic>=2.0" "pypdf>=4.0" "google-genai>=1.0"
+
+      - name: Run standalone Rust parity & unit tests (0 warnings)
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test --manifest-path epistemic_core/Cargo.toml
+
+      - name: Build and install native PyO3 extension via Maturin
+        run: maturin develop --release
+
+      - name: Run 0-API pytest suite (24 FFI vectors + stress/PDF + offline E2E)
+        run: pytest -v
