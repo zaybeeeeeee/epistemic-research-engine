@@ -1,5 +1,7 @@
 # epistemic-research-engine (`v1.0.0`)
 
+[![CI](https://github.com/zaybeeeeeee/epistemic-research-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/zaybeeeeeee/epistemic-research-engine/actions/workflows/ci.yml)
+
 A deterministic **Rust + Python (`PyO3` / `maturin`)** verification engine for auditing research claims strictly against local source documents (`.md`, `.txt`, `.pdf`).
 
 Instead of trusting prompt instructions alone to prevent sycophancy, fact/value conflation, misquoted PDF passages, or low-trust SEO contamination, `epistemic-research-engine` wraps a model-agnostic LLM audit interface (`AuditClient`) inside compiled Rust pre-retrieval and post-generation verification gates.
@@ -145,7 +147,7 @@ top_chunks, blocked_chunks = index.query("1QIsaa paleographic dating", top_k=4)
 
 ```text
 epistemic-research-engine/
-├── .github/workflows/ci.yml        # Linux + macOS CI: RUSTFLAGS="-D warnings" cargo test + maturin + pytest
+├── .github/workflows/ci.yml        # GitHub Actions CI: RUSTFLAGS="-D warnings" cargo test + maturin + pytest
 ├── .gitignore                      # Excludes .env, target/, .venv/, *.so, *.pyd, checkpoints, __pycache__/
 ├── .env.example                    # Placeholder GEMINI_API_KEY template
 ├── Makefile                        # Single-command `make verify` (cargo test + pytest)
